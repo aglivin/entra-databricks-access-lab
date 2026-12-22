@@ -1,0 +1,17 @@
+WITH allowed AS (
+  SELECT collect_set(kpi) AS kpis
+  FROM ${tables.rule_group_report}
+  WHERE report = '${report}' AND is_account_group_member(group_name)
+)
+SELECT
+  s.company,
+  s.month%{ for kpi in kpis },
+  CASE WHEN array_contains(a.kpis, '${kpi}') THEN s.${kpi} END AS ${kpi}%{ endfor }
+FROM ${tables.sales} AS s
+CROSS JOIN allowed AS a
+WHERE size(a.kpis) > 0
+  AND EXISTS (
+    SELECT 1
+    FROM ${tables.rule_person_company} AS p
+    WHERE lower(p.user_name) = lower(current_user()) AND p.company = s.company
+  )

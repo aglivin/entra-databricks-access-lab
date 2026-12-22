@@ -1,0 +1,10 @@
+workspace_host        = "https://adb-0000000000000000.0.azuredatabricks.net"
+databricks_profile    = "dbx-lab"
+databricks_account_id = "00000000-0000-0000-0000-000000000000"
+warehouse_id          = "0000000000000000"
+catalog_name          = "your_catalog"
+
+entra_groups = {
+  "customer-service" = "00000000-0000-0000-0000-000000000000"
+  "controlling"      = "00000000-0000-0000-0000-000000000000"
+}
